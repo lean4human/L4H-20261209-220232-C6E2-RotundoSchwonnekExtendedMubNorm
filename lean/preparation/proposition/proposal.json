@@ -1,0 +1,124 @@
+{
+  "clauses": [
+    {
+      "excerpt": "for every integer $d\\ge 2$, every real doubly stochastic $d\\times d$ matrix $C$",
+      "id": "dimension-and-matrix-domain",
+      "lean_fragment": "  ∀ (d : ℕ) (C : Matrix (Fin d) (Fin d) ℝ) (μ lam : ℝ),\n    2 ≤ d → RotundoSchwonnekMub.DoublyStochastic C → 0 < μ → μ < 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A doubly stochastic matrix has nonnegative entries and every row and column sum equal to $1$.",
+      "id": "doubly-stochastic",
+      "lean_fragment": "def RotundoSchwonnekMub.DoublyStochastic {d : ℕ} (C : Matrix (Fin d) (Fin d) ℝ) : Prop :=\n  C ∈ doublyStochastic ℝ (Fin d)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "every pair $0<\\mu,\\lambda<1$",
+      "id": "independent-weights",
+      "lean_fragment": "0 < μ → μ < 1 →\n    0 < lam → lam < 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here $\\sigma_2(C)$ is the second largest singular value, counted with multiplicity.",
+      "id": "second-singular-value",
+      "lean_fragment": "noncomputable def RotundoSchwonnekMub.sigma2 {d : ℕ} (C : Matrix (Fin d) (Fin d) ℝ) : ℝ :=\n  if h : 1 < d then\n    Real.sqrt ((Matrix.isHermitian_conjTranspose_mul_self C).eigenvalues₀\n      ⟨1, by simpa using h⟩)\n  else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\\sigma_2(C)^2\\le \\frac{1-\\mu}{\\mu}\\frac{1-\\lambda}{\\lambda}$$",
+      "id": "spectral-hypothesis",
+      "lean_fragment": "    RotundoSchwonnekMub.sigma2 C ^ 2 ≤ ((1 - μ) / μ) * ((1 - lam) / lam) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For finite $p,q\\ge 1$, use the ordinary norm $\\|x\\|_p=(\\sum_{i=1}^d |x_i|^p)^{1/p}$",
+      "id": "ordinary-vector-norm",
+      "lean_fragment": "noncomputable def RotundoSchwonnekMub.lpNorm {d : ℕ} (p : ℝ) (x : Fin d → ℝ) : ℝ :=\n  (∑ i, |x i| ^ p) ^ (1 / p)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$\\|C\\|_{p\\to q}=\\sup_{x\\ne 0}\\|Cx\\|_q/\\|x\\|_p$. The supremum can be taken over real vectors as in Lean.",
+      "id": "mixed-operator-norm",
+      "lean_fragment": "noncomputable def RotundoSchwonnekMub.ratios {d : ℕ} (C : Matrix (Fin d) (Fin d) ℝ) (p q : ℝ) : Set ℝ :=\n  {r | ∃ x : Fin d → ℝ, x ≠ 0 ∧\n    r = RotundoSchwonnekMub.lpNorm q (C *ᵥ x) / RotundoSchwonnekMub.lpNorm p x}\n\n/-- The mixed operator norm from ℓ_p to ℓ_q. -/\nnoncomputable def RotundoSchwonnekMub.opNorm {d : ℕ}\n    (C : Matrix (Fin d) (Fin d) ℝ) (p q : ℝ) : ℝ :=\n  sSup (RotundoSchwonnekMub.ratios C p q)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every complex vector $z$, entrywise $|(Cz)_i|\\le (C|z|)_i$ and $\\||z|\\|_p=\\|z\\|_p$, so the complex and real suprema agree.",
+      "id": "real-complex-agreement",
+      "lean_fragment": "  {r | ∃ x : Fin d → ℝ, x ≠ 0 ∧\n    r = RotundoSchwonnekMub.lpNorm q (C *ᵥ x) / RotundoSchwonnekMub.lpNorm p x}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "implies the mixed operator norm equality\n$$\\|C\\|_{1/\\mu\\to 1/(1-\\lambda)}=d^{\\,1-\\lambda-\\mu}.$$\nThe proposed value is the norm of the matrix with all entries $1/d$, corresponding to mutually unbiased bases.",
+      "id": "proposed-norm-value",
+      "lean_fragment": "    RotundoSchwonnekMub.opNorm C (1 / μ) (1 / (1 - lam)) = (d : ℝ) ^ (1 - lam - μ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-1a0b9be4429691a4f184c61e2d5d7436ebd70f5f",
+  "reading": {
+    "en": {
+      "contribution": "The frozen Lean target makes the domain, two independent weights, inclusive spectral test, and mixed norm equality explicit. The nonnegativity argument identifies its real-vector norm with the paper’s complex-vector norm.",
+      "credit": "Antonio F. Rotundo and René Schwonnek posed Conjecture 1 in arXiv:2303.11382v1 (2023). Appendix B gives the s≤r result. TrureTuring’s cited fixed result gives the later dimension-three refutation.",
+      "motivation": "The mixed norm controls the correction term in the weighted entropic uncertainty bound in Eq. (6). The conjecture would evaluate it using the spectral condition in Eq. (9).",
+      "statement": "Decide whether, for every integer $d\\ge 2$, every real doubly stochastic $d\\times d$ matrix $C$, and every pair $0<\\mu,\\lambda<1$, the spectral condition\n$$\\sigma_2(C)^2\\le \\frac{1-\\mu}{\\mu}\\frac{1-\\lambda}{\\lambda}$$\nimplies the mixed operator norm equality\n$$\\|C\\|_{1/\\mu\\to 1/(1-\\lambda)}=d^{\\,1-\\lambda-\\mu}.$$\nThe proposed value is the norm of the matrix with all entries $1/d$, corresponding to mutually unbiased bases.",
+      "title": "Rotundo–Schwonnek Conjecture 1 on the Extended Mutually Unbiased Bases Regime"
+    },
+    "zh": {
+      "contribution": "冻结 Lean 命题明确双随机矩阵的定义域、两个独立权重、可取等号的谱条件及混合范数等式。矩阵逐项非负保证实向量和复向量所得的范数一致。",
+      "credit": "Antonio F. Rotundo 与 René Schwonnek 在 2023 年的 arXiv:2303.11382v1 提出猜想 1。附录 B 给出 s≤r 的部分结果。后续的三维形式化否证引用 TrureTuring 固定声明。",
+      "motivation": "混合算子范数决定加权熵不确定性界式 (6) 的修正项。猜想询问式 (9) 的谱条件能否确定该范数。",
+      "statement": "问对任意整数 $d\\ge 2$、任意实 $d\\times d$ 双随机矩阵 $C$ 以及任意 $0<\\mu,\\lambda<1$，谱条件\n$$\\sigma_2(C)^2\\le \\frac{1-\\mu}{\\mu}\\frac{1-\\lambda}{\\lambda}$$\n是否推出混合算子范数等式\n$$\\|C\\|_{1/\\mu\\to 1/(1-\\lambda)}=d^{\\,1-\\lambda-\\mu}.$$\n等式右边是所有元素都等于 $1/d$ 的矩阵的范数，该矩阵对应于互无偏基。",
+      "title": "Rotundo–Schwonnek 猜想 1：扩展互无偏基区间的混合算子范数"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-220232-C6E2-RotundoSchwonnekExtendedMubNorm",
+  "review_scope": {
+    "boundary_cases": "Dimension two is included, and the spectral inequality includes equality. Appendix B Lemma 8 treats the KMU endpoint limit. Eq. (10) is the equal-weight specialization, which is included in the frozen range.",
+    "correspondence": {
+      "conclusion": "The proposed equality reads from input exponent 1/μ to output exponent 1/(1−λ). Its value is d^(1−λ−μ), obtained by exponentiating Eq. (7).",
+      "correspondence": "For any nonnegative real C, |Cz| ≤ C|z| coordinatewise and the input p-norm is preserved by magnitudes. Real inputs also embed into complex inputs, which identifies the source and Lean suprema.",
+      "definitions": "Doubly stochastic membership supplies nonnegative entries and unit marginals. The square root of the ordered second Gram eigenvalue gives σ₂. Finite ℓ_p norms and sSup of the nonzero-vector ratios define the mixed operator norm.",
+      "hypotheses": "Every real square matrix of dimension at least two is tested for doubly stochasticity. The two weights range independently over (0,1), with the inclusive upper bound on σ₂² given in Eq. (9).",
+      "reviewer": "site-review-02IluC5bXlvekSGvieOnA405-pT5A2xMsGyl9k9N974",
+      "scope": "The frozen proposition covers the finite-exponent interior of the arXiv v1 norm conjecture. The authors’ Lemma 7 and Appendix C supply partial evidence. TrureTuring’s fixed declaration refutes that universal norm claim in the interior.",
+      "source_statement": "Rotundo and Schwonnek, arXiv:2303.11382v1, p. 2 Conjecture 1, asks for the value in Eq. (7) whenever the spectral condition in Eq. (9) holds, with Eq. (5) defining the norm."
+    },
+    "dependencies": "The frozen definitions depend on Mathlib doubly stochastic matrices, the descending Hermitian Gram spectrum, real powers, and a supremum of a bounded ratio set. The cited upstream result supplies the disproof separately.",
+    "domains": "Dimensions are finite natural numbers at least two. Matrices are real and doubly stochastic, the weights are independent reals in (0,1), and the input and output exponents are finite and greater than one.",
+    "nonvacuity": "For every allowed dimension and weight pair the uniformly filled matrix meets the spectral test, and the all-ones vector makes the ratio set nonempty. Finite-dimensional compactness of the unit p-sphere bounds the ratios.",
+    "preparer": "site-publication-1a0b9be4429691a4f184c61e2d5d7436ebd70f5f",
+    "reviewer": "site-review-02IluC5bXlvekSGvieOnA405-pT5A2xMsGyl9k9N974",
+    "source_sha256": "9b1bdf23f3523751eea6648a0d34246535257abe808069ff7506203361295062",
+    "target_digest": "cd44be41db7b41972e554ef3f5bd1ece8ad4530ba92f19604b3611a89315080c"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Antonio F. Rotundo",
+      "René Schwonnek"
+    ],
+    "locator": "p. 2, “How to evaluate the norm,” Conjecture 1 (Extended MUB regime), Eqs. (7) and (9), with the mixed norm in Eq. (5). Appendix B, p. 9, Lemma 1 and Eqs. (B1)–(B3) give the reduction to nonnegative real vectors.",
+    "path": "README.md",
+    "prior_credit": "Rotundo and Schwonnek posed the conjecture in arXiv:2303.11382v1. Appendix B, Lemma 7 proves the norm identity in the range where the output exponent is at most the input exponent. TrureTuring’s cited result refutes the full norm identity by a three-dimensional doubly stochastic example at equal weights.",
+    "revision": "1a0b9be4429691a4f184c61e2d5d7436ebd70f5f",
+    "sha256": "9b1bdf23f3523751eea6648a0d34246535257abe808069ff7506203361295062"
+  },
+  "source_digest": "9b1bdf23f3523751eea6648a0d34246535257abe808069ff7506203361295062",
+  "sources": {
+    "README.md": {
+      "sha256": "9b1bdf23f3523751eea6648a0d34246535257abe808069ff7506203361295062"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.Matrix.PosDef\nimport Mathlib.Analysis.Convex.DoublyStochasticMatrix\nimport Mathlib.Tactic.NormNum.RealSqrt\n\nopen scoped Matrix BigOperators\nopen Matrix\n\n/-- Real matrices with nonnegative entries and unit row and column sums. -/\ndef RotundoSchwonnekMub.DoublyStochastic {d : ℕ} (C : Matrix (Fin d) (Fin d) ℝ) : Prop :=\n  C ∈ doublyStochastic ℝ (Fin d)\n\n/-- The square root of the second Gram eigenvalue in descending order, with multiplicity. -/\nnoncomputable def RotundoSchwonnekMub.sigma2 {d : ℕ} (C : Matrix (Fin d) (Fin d) ℝ) : ℝ :=\n  if h : 1 < d then\n    Real.sqrt ((Matrix.isHermitian_conjTranspose_mul_self C).eigenvalues₀\n      ⟨1, by simpa using h⟩)\n  else 0\n\n/-- The ordinary real ℓ_p norm for finite positive p. -/\nnoncomputable def RotundoSchwonnekMub.lpNorm {d : ℕ} (p : ℝ) (x : Fin d → ℝ) : ℝ :=\n  (∑ i, |x i| ^ p) ^ (1 / p)\n\n/-- The norm ratios of all nonzero real vectors. -/\nnoncomputable def RotundoSchwonnekMub.ratios {d : ℕ} (C : Matrix (Fin d) (Fin d) ℝ) (p q : ℝ) : Set ℝ :=\n  {r | ∃ x : Fin d → ℝ, x ≠ 0 ∧\n    r = RotundoSchwonnekMub.lpNorm q (C *ᵥ x) / RotundoSchwonnekMub.lpNorm p x}\n\n/-- The mixed operator norm from ℓ_p to ℓ_q. -/\nnoncomputable def RotundoSchwonnekMub.opNorm {d : ℕ}\n    (C : Matrix (Fin d) (Fin d) ℝ) (p q : ℝ) : ℝ :=\n  sSup (RotundoSchwonnekMub.ratios C p q)\n\n/-- Extended Mutually Unbiased Bases regime, arXiv:2303.11382v1, Conjecture 1. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (d : ℕ) (C : Matrix (Fin d) (Fin d) ℝ) (μ lam : ℝ),\n    2 ≤ d → RotundoSchwonnekMub.DoublyStochastic C → 0 < μ → μ < 1 →\n    0 < lam → lam < 1 →\n    RotundoSchwonnekMub.sigma2 C ^ 2 ≤ ((1 - μ) / μ) * ((1 - lam) / lam) →\n    RotundoSchwonnekMub.opNorm C (1 / μ) (1 / (1 - lam)) = (d : ℝ) ^ (1 - lam - μ)\n",
+    "state": "preparing",
+    "target_digest": "cd44be41db7b41972e554ef3f5bd1ece8ad4530ba92f19604b3611a89315080c"
+  },
+  "target_id": "proposition"
+}
