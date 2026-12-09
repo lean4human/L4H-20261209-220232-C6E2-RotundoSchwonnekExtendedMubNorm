@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261209-220232-C6E2-RotundoSchwonnekExtendedMubNorm",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Decide whether, for every integer $d\\ge 2$, every real doubly stochastic $d\\times d$ matrix $C$, and every pair $0<\\mu,\\lambda<1$, the spectral condition\n$$\\sigma_2(C)^2\\le \\frac{1-\\mu}{\\mu}\\frac{1-\\lambda}{\\lambda}$$\nimplies the mixed operator norm equality\n$$\\|C\\|_{1/\\mu\\to 1/(1-\\lambda)}=d^{\\,1-\\lambda-\\mu}.$$\nThe proposed value is the norm of the matrix with all entries $1/d$, corresponding to mutually unbiased bases.",
+          "title": "Rotundo–Schwonnek Conjecture 1 on the Extended Mutually Unbiased Bases Regime",
+          "value": "The mixed norm supplies the correction term in the weighted entropic uncertainty bound, Eq. (6). The conjecture asks whether a condition on the second singular value suffices to give the norm exactly as in the mutually unbiased case."
+        },
+        "zh": {
+          "statement": "问对任意整数 $d\\ge 2$、任意实 $d\\times d$ 双随机矩阵 $C$ 以及任意 $0<\\mu,\\lambda<1$，谱条件\n$$\\sigma_2(C)^2\\le \\frac{1-\\mu}{\\mu}\\frac{1-\\lambda}{\\lambda}$$\n是否推出混合算子范数等式\n$$\\|C\\|_{1/\\mu\\to 1/(1-\\lambda)}=d^{\\,1-\\lambda-\\mu}.$$\n等式右边是所有元素都等于 $1/d$ 的矩阵的范数，该矩阵对应于互无偏基。",
+          "title": "Rotundo–Schwonnek 猜想 1：扩展互无偏基区间的混合算子范数",
+          "value": "混合算子范数决定加权熵不确定性界式 (6) 中的修正项。这个猜想问，仅凭第二大奇异值给出的条件，能否保证范数恰好等于互无偏基情形的值。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Antonio F. Rotundo",
+          "René Schwonnek"
+        ],
+        "locator": "p. 2, “How to evaluate the norm,” Conjecture 1 (Extended MUB regime), Eqs. (7) and (9), with the mixed norm in Eq. (5). Appendix B, p. 9, Lemma 1 and Eqs. (B1)–(B3) give the reduction to nonnegative real vectors.",
+        "path": "README.md",
+        "prior_credit": "Rotundo and Schwonnek posed the conjecture in arXiv:2303.11382v1. Appendix B, Lemma 7 proves the norm identity in the range where the output exponent is at most the input exponent. TrureTuring’s cited result refutes the full norm identity by a three-dimensional doubly stochastic example at equal weights.",
+        "revision": "1a0b9be4429691a4f184c61e2d5d7436ebd70f5f",
+        "sha256": "9b1bdf23f3523751eea6648a0d34246535257abe808069ff7506203361295062"
+      },
+      "state": "preparing",
+      "target_digest": "cd44be41db7b41972e554ef3f5bd1ece8ad4530ba92f19604b3611a89315080c"
+    }
+  }
 }
