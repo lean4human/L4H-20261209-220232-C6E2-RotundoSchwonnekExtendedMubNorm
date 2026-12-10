@@ -24,6 +24,30 @@
           "value": "混合算子范数决定加权熵不确定性界式 (6) 中的修正项。这个猜想问，仅凭第二大奇异值给出的条件，能否保证范数恰好等于互无偏基情形的值。"
         }
       },
+      "review": {
+        "boundary_cases": "Dimension two is included, and the spectral inequality includes equality. Appendix B Lemma 8 treats the KMU endpoint limit. Eq. (10) is the equal-weight specialization, which is included in the frozen range.",
+        "correspondence": {
+          "conclusion": "The proposed equality reads from input exponent 1/μ to output exponent 1/(1−λ). Its value is d^(1−λ−μ), obtained by exponentiating Eq. (7).",
+          "correspondence": "For any nonnegative real C, |Cz| ≤ C|z| coordinatewise and the input p-norm is preserved by magnitudes. Real inputs also embed into complex inputs, which identifies the source and Lean suprema.",
+          "definitions": "Doubly stochastic membership supplies nonnegative entries and unit marginals. The square root of the ordered second Gram eigenvalue gives σ₂. Finite ℓ_p norms and sSup of the nonzero-vector ratios define the mixed operator norm.",
+          "hypotheses": "Every real square matrix of dimension at least two is tested for doubly stochasticity. The two weights range independently over (0,1), with the inclusive upper bound on σ₂² given in Eq. (9).",
+          "reviewer": "site-review-02IluC5bXlvekSGvieOnA405-pT5A2xMsGyl9k9N974",
+          "scope": "The frozen proposition covers the finite-exponent interior of the arXiv v1 norm conjecture. The authors’ Lemma 7 and Appendix C supply partial evidence. TrureTuring’s fixed declaration refutes that universal norm claim in the interior.",
+          "source_statement": "Rotundo and Schwonnek, arXiv:2303.11382v1, p. 2 Conjecture 1, asks for the value in Eq. (7) whenever the spectral condition in Eq. (9) holds, with Eq. (5) defining the norm."
+        },
+        "dependencies": "The frozen definitions depend on Mathlib doubly stochastic matrices, the descending Hermitian Gram spectrum, real powers, and a supremum of a bounded ratio set. The cited upstream result supplies the disproof separately.",
+        "domains": "Dimensions are finite natural numbers at least two. Matrices are real and doubly stochastic, the weights are independent reals in (0,1), and the input and output exponents are finite and greater than one.",
+        "evidence": {
+          "audit_sha256": "e040c165ba61787c0fb6875f666b44fd767a6aa0600aeb9b577a98085b8eb9a1",
+          "owner_pull_request": 1,
+          "proposal_sha256": "6fbba787574d4b369a30652a460c04ff2df1a8a9b3f88d1aff07213e7ec9f551"
+        },
+        "nonvacuity": "For every allowed dimension and weight pair the uniformly filled matrix meets the spectral test, and the all-ones vector makes the ratio set nonempty. Finite-dimensional compactness of the unit p-sphere bounds the ratios.",
+        "preparer": "site-publication-1a0b9be4429691a4f184c61e2d5d7436ebd70f5f",
+        "reviewer": "site-review-02IluC5bXlvekSGvieOnA405-pT5A2xMsGyl9k9N974",
+        "source_sha256": "9b1bdf23f3523751eea6648a0d34246535257abe808069ff7506203361295062",
+        "target_digest": "cd44be41db7b41972e554ef3f5bd1ece8ad4530ba92f19604b3611a89315080c"
+      },
       "source": {
         "authors": [
           "Antonio F. Rotundo",
@@ -35,7 +59,7 @@
         "revision": "1a0b9be4429691a4f184c61e2d5d7436ebd70f5f",
         "sha256": "9b1bdf23f3523751eea6648a0d34246535257abe808069ff7506203361295062"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "cd44be41db7b41972e554ef3f5bd1ece8ad4530ba92f19604b3611a89315080c"
     }
   }

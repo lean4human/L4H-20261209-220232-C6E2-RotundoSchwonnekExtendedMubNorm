@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The lower bound includes d = 2 and provides a second singular value. The target quantifies all larger finite dimensions.",
+      "clause": "dimension-and-matrix-domain",
+      "conclusion": "The mixed norm identity is the proposed conclusion for every matrix and dimension satisfying the hypotheses.",
+      "definitions": "Matrix (Fin d) (Fin d) ℝ supplies d rows and d columns with real entries. The real domain contains every doubly stochastic matrix.",
+      "dependencies": "The type Fin d indexes the Gram eigenvalues and both the input and output vectors.",
+      "hypotheses": "The implication assumes d ≥ 2 and doubly stochasticity before applying the spectral condition.",
+      "nonvacuity": "The uniform matrix with entries 1/d exists in every allowed dimension and meets the spectral test.",
+      "quantifiers": "The theorem quantifies every natural dimension and every matrix of that size. The bound d ≥ 2 gives precisely the integers in the stated dimension range.",
+      "scope_and_credit": "Conjecture 1 on p. 2 is stated for a doubly stochastic matrix. Appendix C footnote 1 identifies the additional unitary structure of measurement overlaps.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Nonnegativity permits zero entries, so the identity and every permutation matrix lie in the declared matrix class.",
+      "clause": "doubly-stochastic",
+      "conclusion": "Doubly stochasticity preserves the constant vector and supports the uniform-matrix comparison.",
+      "definitions": "Membership in Mathlib doublyStochastic ℝ (Fin d) combines entrywise nonnegativity with both sets of unit sums.",
+      "dependencies": "The frozen definition uses Mathlib.Analysis.Convex.DoublyStochasticMatrix. The fixed upstream proof uses mem_doublyStochastic_iff_sum.",
+      "hypotheses": "The predicate is a hypothesis on the universally quantified real matrix C.",
+      "nonvacuity": "The uniform matrix has all entries 1/d and both unit-sum conditions. It also has vanishing second singular value.",
+      "quantifiers": "The entry condition applies to every pair of indices, and each row and each column has its own unit-sum condition.",
+      "scope_and_credit": "The doubly stochastic class comes from the authors’ Conjecture 1 and is also discussed in Appendix C on p. 12.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Eq. (8) and Appendix B Lemma 8 discuss the endpoint limit. The equal-weight specialization in Eq. (10) is included in the interior domain.",
+      "clause": "independent-weights",
+      "conclusion": "The input exponent is 1/μ and the output exponent is 1/(1−λ), as used in Eq. (7).",
+      "definitions": "The variable μ is the paper’s input weight and lam is λ, which determines the output exponent.",
+      "dependencies": "The interior assumptions make both real exponents finite and greater than one and make the spectral product defined.",
+      "hypotheses": "Positivity permits division by both weights, and λ < 1 makes the output exponent finite and positive.",
+      "nonvacuity": "The pair μ = λ = 2/3 lies strictly inside the stated range and is used by the fixed refutation.",
+      "quantifiers": "The two real weights are universally quantified and have independent strict lower and upper bounds.",
+      "scope_and_credit": "The paper introduces weights in Eq. (2) and uses these weights in Eqs. (7) and (9). The frozen wording specifies the finite-exponent interior.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A repeated greatest singular value can occupy the second position. A rank-one matrix has zero second singular value.",
+      "clause": "second-singular-value",
+      "conclusion": "Squaring this singular value provides the left side of the spectral test in Eq. (9).",
+      "definitions": "Lean takes the nonnegative square root of entry one in the zero-based descending Gram spectrum. For real C the Gram matrix is CᵀC.",
+      "dependencies": "The definition uses the Hermitian Gram spectrum from Mathlib and Real.sqrt on nonnegative eigenvalues.",
+      "hypotheses": "The hypothesis d ≥ 2 selects the square-root branch and supplies a valid index for the second eigenvalue.",
+      "nonvacuity": "For the uniformly filled matrix the Gram spectrum is (1, 0, …, 0), so the second entry of the ordered spectrum is defined.",
+      "quantifiers": "For each admissible d and C, the spectral hypothesis uses one second singular value counted with multiplicity.",
+      "scope_and_credit": "The text following Eq. (9) names the second largest singular value. Appendix C, Eq. (C10), explains its ordering and Gram interpretation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The equality threshold is included. When μ = λ, taking nonnegative square roots gives the condition in Eq. (10).",
+      "clause": "spectral-hypothesis",
+      "conclusion": "The prospect of the mixed norm equality is expressed as a consequence of this spectral hypothesis.",
+      "definitions": "Both factors are one minus the corresponding weight divided by that weight. They multiply on the right-hand side.",
+      "dependencies": "The test uses the ordered Gram spectrum through sigma2 and real division with positive denominators.",
+      "hypotheses": "The frozen ≤ is Eq. (9) with the two sides exchanged and includes equality.",
+      "nonvacuity": "The upstream dimension-three witness attains equality at μ = λ = 2/3 and σ₂ = 1/2.",
+      "quantifiers": "For every admissible matrix and independent pair of weights, the spectral inequality is tested before the norm equality.",
+      "scope_and_credit": "Rotundo and Schwonnek state Eq. (9) on p. 2. Appendix C, Eqs. (C3) and (C10), relates it to the local Hessian analysis.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The formula includes the ordinary one-norm at p = 1. The target itself works with finite interior exponents.",
+      "clause": "ordinary-vector-norm",
+      "conclusion": "The two evaluations supply the denominator and numerator of the mixed norm ratio in Eq. (5).",
+      "definitions": "The finite sum is over Fin d. Each term is the absolute value of its coordinate raised to p, and the sum is raised to 1/p.",
+      "dependencies": "Lean uses the finite sum, real absolute value, and real powers of nonnegative bases, exactly as in the finite ℓ_p norm.",
+      "hypotheses": "The definitions paragraph allows finite exponents at least one, while the target’s weights give exponents greater than one.",
+      "nonvacuity": "Every nonzero real vector has a positive p-norm in this range. The all-ones vector supplies a concrete input.",
+      "quantifiers": "The real finite-dimensional norm formula is used for all input and output vectors at each admissible pair of exponents.",
+      "scope_and_credit": "Eq. (5) specifies the usual p-norm, and Appendix B before Lemma 1 explains the range of norm exponents.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero vector is excluded. The ratio is homogeneous, so it can equivalently be evaluated over the real unit p-sphere.",
+      "clause": "mixed-operator-norm",
+      "conclusion": "The supremum is the operator norm used in Eq. (5) and evaluated in the conclusion of Conjecture 1.",
+      "definitions": "The numerator is the q-norm of the matrix-vector product C *ᵥ x. The denominator is the p-norm of x. The supremum is sSup.",
+      "dependencies": "The ratio set depends on lpNorm and matrix multiplication by a vector. The nonempty bounded ratio set gives an ordinary real supremum.",
+      "hypotheses": "The positive exponents in the target ensure that the p-norm denominator is positive for every vector in the ratio set.",
+      "nonvacuity": "The all-ones vector supplies a ratio. The unit p-sphere is compact in finite dimension and the continuous numerator is bounded there.",
+      "quantifiers": "The ratio set contains one value for every nonzero real vector indexed by Fin d, with all coordinate signs allowed.",
+      "scope_and_credit": "Eq. (5) and Appendix B Eqs. (B1)–(B2) define the same ratio for the paper’s exponents. The real reduction uses nonnegativity.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Coordinates of z may vanish and C may have zero entries. The nonzero vector assumption keeps |z| nonzero and the denominator positive.",
+      "clause": "real-complex-agreement",
+      "conclusion": "Every complex ratio is bounded by the ratio for |z|, and every real ratio occurs in the complex domain. Thus the two suprema agree.",
+      "definitions": "The vector |z| is nonnegative and real. Its ℓ_p norm equals that of z. The absolute value of each coordinate of Cz obeys the componentwise triangle inequality.",
+      "dependencies": "The argument uses the triangle inequality, nonnegative entries, and monotonicity of finite ℓ_q norms on nonnegative vectors.",
+      "hypotheses": "Each coefficient of C is nonnegative, which permits the componentwise domination and monotonicity of the output ℓ_q norm.",
+      "nonvacuity": "The real nonzero all-ones input is also a complex input and supplies an element of both ratio sets.",
+      "quantifiers": "The comparison applies to each nonzero complex input by taking its componentwise magnitudes and to each real input by embedding it into the complex space.",
+      "scope_and_credit": "Appendix B Lemma 1 gives the complex-to-nonnegative reduction for unitary overlap matrices. Its domination argument extends to every nonnegative real matrix here.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The conclusion includes negative exponents when μ+λ>1. The proposed value remains positive, and the source establishes the identity in the μ+λ≤1 regime for its overlap matrices.",
+      "clause": "proposed-norm-value",
+      "conclusion": "The Lean target asserts the positive implication with exactly the source exponents and right-hand side. The proof wrapper addresses its negation.",
+      "definitions": "Exponentiating the log norm in Eq. (7) gives d to the power 1−λ−μ. The MUB comparator has every entry equal to 1/d.",
+      "dependencies": "The formula uses opNorm, real coercion of d and real exponentiation, mirroring the positive quantity whose logarithm is in Eq. (7).",
+      "hypotheses": "The equality follows in the conjecture from the inclusive spectral test under the dimension, stochasticity, and weight hypotheses.",
+      "nonvacuity": "The uniform matrix has nonzero norm and realizes the value in Eq. (7). The fixed three-dimensional witness instead has a ratio above that value.",
+      "quantifiers": "The equality is asserted for all matrices, dimensions, and independent weights meeting the preceding hypotheses.",
+      "scope_and_credit": "Rotundo and Schwonnek posed the conjecture. Appendix B Lemma 7 gives the range s≤r, and the TrureTuring declaration supplies the fixed later disproof.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "6fbba787574d4b369a30652a460c04ff2df1a8a9b3f88d1aff07213e7ec9f551",
+  "repository": "lean4human/L4H-20261209-220232-C6E2-RotundoSchwonnekExtendedMubNorm",
+  "reviewer_operation": "site-review-02IluC5bXlvekSGvieOnA405-pT5A2xMsGyl9k9N974",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README states the full finite-exponent interior implication of Conjecture 1 from arXiv v1. The anchors cover every quantified object and weight, both stochasticity and spectral assumptions, the counted singular value, both norm definitions, the complex-to-real reduction, and the full proposed equality. Eq. (10) is a specialization of the same conjecture. The source’s partial norm result and endpoint limit are recorded in their stated ranges.",
+  "source_digest": "9b1bdf23f3523751eea6648a0d34246535257abe808069ff7506203361295062",
+  "target_id": "proposition"
+}
